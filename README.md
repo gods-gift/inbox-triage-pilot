@@ -23,6 +23,10 @@ On this sample, 6 of 24 messages receive a draft for review. The other 18 go to 
 - Prioritizes safety, sensitive identifiers, complaints, possible missed visits, and other unsupported or consequential cases for staff.
 - Includes a short reason for every decision.
 
+## Known limits
+
+Emails signed with a name, or written in Hindi script, go to a person. The simple-status gate currently accepts ASCII text only, so non-ASCII text and emoji are held for review.
+
 The input is marked invented in the source data. The code sends nothing to a model or email service. See [the client note](CLIENT_NOTE.md) for the proposed rollout and limits.
 
 ## Output preview

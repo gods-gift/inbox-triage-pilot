@@ -73,6 +73,27 @@ class TriageTests(unittest.TestCase):
                 self.assertEqual(result["category"], category)
                 self.assertEqual(result["priority"], "urgent")
 
+    def test_non_ascii_safety_text_and_emoji_are_held(self):
+        cases = [
+            "Status SR-40087? \u092b\u094d\u0930\u093f\u091c \u0938\u0947 \u092c\u093f\u091c\u0932\u0940 \u0915\u093e \u091d\u091f\u0915\u093e \u0932\u0917 \u0930\u0939\u093e \u0939\u0948",
+            "SR-40087 status? \u092e\u0936\u0940\u0928 \u0938\u0947 \u0927\u0941\u0906\u0901 \u0928\u093f\u0915\u0932 \u0930\u0939\u093e \u0939\u0948",
+            "Status of SR-40087? \U0001f525\U0001f525",
+        ]
+        for body in cases:
+            with self.subTest(body=body):
+                result = triage_message({"id": "non-ascii", "subject": "", "body": body}, self.tickets)
+                self.assertEqual(result["decision"], "human_review")
+
+    def test_allowed_greetings_still_get_simple_status_drafts(self):
+        for body in ("What is the status of SR-40087?", "Good morning, any update on SR-40087?"):
+            with self.subTest(body=body):
+                result = triage_message({"id": "greeting", "subject": "", "body": body}, self.tickets)
+                self.assertEqual(result["decision"], "draft_for_review")
+
+    def test_named_signature_is_held(self):
+        result = triage_message({"id": "signed", "subject": "Status", "body": "SR-40087. Thanks, Ada"}, self.tickets)
+        self.assertEqual(result["decision"], "human_review")
+
     def test_only_status_question_with_no_extra_context_gets_draft(self):
         for message_id in ("m12", "m22"):
             with self.subTest(message=message_id):

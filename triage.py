@@ -10,13 +10,14 @@ from pathlib import Path
 
 TICKET_RE = re.compile(r"\bSR\s*-?\s*(\d{5})\b", re.IGNORECASE)
 STATUS_INTENT_RE = re.compile(
-    r"\bstatus\b|\bwhen\b.{0,50}\b(service|visit|technician|happen|scheduled|come)\b|"
+    r"\b(?:status|update)\b|\bwhen\b.{0,50}\b(service|visit|technician|happen|scheduled|come)\b|"
     r"\bconfirm(?:ed)?\b.{0,30}\b(date|tomorrow|visit|scheduled)\b|\bdate\s*\??$|"
     r"\b(kab|hoga|aayega|batao)\b",
     re.IGNORECASE,
 )
 STATUS_ALLOWED_WORDS = {
     "hi", "hello", "dear", "thanks", "thank", "you", "regards", "kindly", "please",
+    "what", "good", "morning", "afternoon", "evening",
     "status", "update", "any", "when", "will", "is", "it", "my", "the", "of",
     "service", "request", "ticket", "date", "scheduled", "schedule", "visit",
     "technician", "come", "coming", "arrive", "arrival", "confirmed", "confirm",
@@ -53,6 +54,10 @@ def _is_simple_status_question(text: str) -> bool:
     cleaned = TICKET_RE.sub(" ", text)
     cleaned = re.sub(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b", " ", cleaned)
     cleaned = re.sub(r"\+?\d[\d\s().-]{7,}\d", " ", cleaned)
+    if not cleaned.isascii():
+        return False
+    if re.search(r"\b(?:regards|best|sincerely|thanks|thank you)[,!\s]+[A-Z][A-Za-z'-]+(?:\s+[A-Z][A-Za-z'-]+)*\s*$", text):
+        return False
     words = re.findall(r"[a-z]+", cleaned.lower())
     return bool(words) and all(word in STATUS_ALLOWED_WORDS for word in words)
 
