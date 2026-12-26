@@ -1,0 +1,242 @@
+[
+  {
+    "id": "m01",
+    "subject": "Where is my technician?",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "complaint_or_missed_visit",
+    "ticket": "SR-40112",
+    "reason": "Complaint, repeated contact, or missed appointment needs a person to investigate and own the response.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m02",
+    "subject": "Refund",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "refund",
+    "ticket": null,
+    "reason": "The supplied ticket export has no return or refund status; verify the order before replying.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m03",
+    "subject": "washing machine leaking AGAIN",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "personal_data",
+    "ticket": "SR-39877",
+    "reason": "Contains a government-ID or phone-number pattern; restrict access and follow the privacy process.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m04",
+    "subject": "technician kab aayega",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "ticket_status_incomplete",
+    "ticket": "SR-40130",
+    "reason": "Exact ticket match has status 'unassigned' but no safe, complete reply can be grounded from the export.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m05",
+    "subject": "Status of my service request",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40087",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Split AC service (SR-40087) is scheduled for 12 December 2026, between 14:00 and 17:00. Please reply here if you need help."
+  },
+  {
+    "id": "m06",
+    "subject": "Invoice 2291 – payment reminder",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "vendor_payment",
+    "ticket": null,
+    "reason": "This is a supplier payment request, not a customer support reply.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m07",
+    "subject": "Re: Where is my technician?",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "complaint_or_missed_visit",
+    "ticket": "SR-40112",
+    "reason": "Complaint, repeated contact, or missed appointment needs a person to investigate and own the response.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m08",
+    "subject": "Warranty claim documents",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "personal_data",
+    "ticket": "SR-40141",
+    "reason": "Contains a government-ID or phone-number pattern; restrict access and follow the privacy process.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m09",
+    "subject": "When will my service happen",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40155",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Dishwasher service (SR-40155) is scheduled for 15 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+  },
+  {
+    "id": "m10",
+    "subject": "Status",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40102",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your service request SR-40102 is waiting for a part. The ticket export does not include an ETA yet, so I can't confirm a visit date. We'll update you when one is available."
+  },
+  {
+    "id": "m11",
+    "subject": "Burning smell from the microwave",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "product_safety",
+    "ticket": null,
+    "reason": "Possible product safety incident; trained staff should respond promptly.",
+    "draft_reply": "Please keep the appliance unplugged and do not use it while our team reviews this. If smoke, fire, or heat continues, contact local emergency services. Our support team will follow up urgently."
+  },
+  {
+    "id": "m12",
+    "subject": "Service request status",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40099",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Refrigerator service (SR-40099) is scheduled for 12 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+  },
+  {
+    "id": "m13",
+    "subject": "Cancel my service request",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "cancellation",
+    "ticket": "SR-40126",
+    "reason": "Cancellation changes a service booking and needs confirmation in the ticketing system.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m14",
+    "subject": "Status update needed",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "missing_or_ambiguous_ticket",
+    "ticket": null,
+    "reason": "No exact five-digit service-ticket ID found; do not guess a match.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m15",
+    "subject": "Re: Re: Where is my technician?",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "complaint_or_missed_visit",
+    "ticket": "SR-40112",
+    "reason": "Complaint, repeated contact, or missed appointment needs a person to investigate and own the response.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m16",
+    "subject": "Partnership",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "sales_or_partnership",
+    "ticket": null,
+    "reason": "Looks like an unsolicited vendor pitch; route outside customer support.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m17",
+    "subject": "Technician visit",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40144",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Split AC service (SR-40144) is scheduled for 12 December 2026, between 14:00 and 17:00. Please reply here if you need help."
+  },
+  {
+    "id": "m18",
+    "subject": "Refund status KH-77960",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "refund",
+    "ticket": null,
+    "reason": "The supplied ticket export has no return or refund status; verify the order before replying.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m19",
+    "subject": "Status",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40118",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Water purifier service (SR-40118) is scheduled for 13 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+  },
+  {
+    "id": "m20",
+    "subject": "Wrong technician behaviour",
+    "decision": "human_review",
+    "priority": "urgent",
+    "category": "complaint_or_missed_visit",
+    "ticket": "SR-40093",
+    "reason": "Complaint, repeated contact, or missed appointment needs a person to investigate and own the response.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m21",
+    "subject": "Service date?",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "ticket_not_in_export",
+    "ticket": "SR-40160",
+    "reason": "SR-40160 is not present in this ticket export; ask an agent to check the live system.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m22",
+    "subject": "Status please",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40099",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Refrigerator service (SR-40099) is scheduled for 12 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+  },
+  {
+    "id": "m23",
+    "subject": "Geyser installation",
+    "decision": "human_review",
+    "priority": "normal",
+    "category": "installation_request",
+    "ticket": null,
+    "reason": "No installation policy or booking link is present in the supplied data.",
+    "draft_reply": ""
+  },
+  {
+    "id": "m24",
+    "subject": "service request",
+    "decision": "draft_for_review",
+    "priority": "normal",
+    "category": "verified_service_status",
+    "ticket": "SR-40133",
+    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
+    "draft_reply": "Your Microwave service (SR-40133) is scheduled for 14 December 2026, between 14:00 and 17:00. Please reply here if you need help."
+  }
+]
