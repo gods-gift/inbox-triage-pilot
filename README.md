@@ -1,6 +1,6 @@
 # Inbox triage pilot
 
-A small, no-model prototype for the Kelvin Home Appliances sample. It drafts routine service-status replies only when an email contains one exact ticket ID and the supplied export has enough information. Other messages are held for a human with a reason and priority. Nothing is sent.
+A small, no-AI prototype for the Kelvin Home Appliances sample. It drafts routine service-status replies only when the email is clearly asking for status, contains one exact ticket ID, and the supplied export has enough information. Safety issues, complaints, booking changes, data conflicts, and unclear requests are held for a human with a reason and priority. Nothing is sent.
 
 ## Run
 
@@ -16,7 +16,8 @@ The first command reads `data/client-inbox.json` and writes all 24 decisions to 
 ## What it does
 
 - Matches full `SR-12345` identifiers against the ticket export; it never fuzzy-matches a partial ID.
-- Drafts only exported schedules, or a narrowly phrased waiting status with no invented ETA.
+- Drafts only clear status questions using exported schedules or a customer-facing waiting status with no invented ETA.
+- Keeps the Hindi/Hinglish sample reply in Hindi.
 - Prioritizes safety, sensitive identifiers, complaints, repeated missed visits, and other unsupported or consequential cases for staff.
 - Includes a short reason for every decision.
 
@@ -28,6 +29,7 @@ The input is marked invented in the source data. The code sends nothing to a mod
 |---|---|---|---|---|
 | m01 | human_review | complaint_or_missed_visit | urgent | SR-40112 |
 | m05 | draft_for_review | verified_service_status | normal | SR-40087 |
+| m03 | human_review | ticket_data_conflict | urgent | SR-39877 |
 | m08 | human_review | personal_data | urgent | SR-40141 |
 | m11 | human_review | product_safety | urgent | — |
 

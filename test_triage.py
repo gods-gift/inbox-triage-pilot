@@ -30,6 +30,7 @@ class TriageTests(unittest.TestCase):
         result = triage_message(self.messages["m24"], self.tickets)
         self.assertEqual(result["ticket"], "SR-40133")
         self.assertEqual(result["decision"], "draft_for_review")
+        self.assertIn("आपकी", result["draft_reply"])
 
     def test_missed_visit_is_held_even_when_ticket_has_schedule(self):
         result = triage_message(self.messages["m01"], self.tickets)
@@ -43,6 +44,34 @@ class TriageTests(unittest.TestCase):
                 self.assertEqual(result["decision"], "human_review")
                 self.assertEqual(result["category"], category)
                 self.assertEqual(result["priority"], "urgent")
+
+    def test_safety_complaint_and_booking_change_override_schedule(self):
+        cases = [
+            ({"id": "shock", "subject": "", "body": "The fridge gave me a shock. SR-40099"}, "product_safety"),
+            ({"id": "no-show", "subject": "", "body": "No one turned up. SR-40099"}, "complaint_or_missed_visit"),
+            ({"id": "reschedule", "subject": "", "body": "Please change my visit to Monday. SR-40087"}, "booking_change"),
+            ({"id": "callback", "subject": "", "body": "The technician never returned my call. SR-40087"}, "complaint_or_missed_visit"),
+        ]
+        for message, category in cases:
+            with self.subTest(message=message["id"]):
+                result = triage_message(message, self.tickets)
+                self.assertEqual(result["decision"], "human_review")
+                self.assertEqual(result["category"], category)
+                self.assertFalse(result["draft_reply"].startswith("Your "))
+
+    def test_phone_signature_does_not_override_status_or_complaint(self):
+        status = triage_message({"id": "sig", "subject": "Status", "body": "SR-40087, call me +91 90000 11223"}, self.tickets)
+        self.assertEqual(status["decision"], "draft_for_review")
+        complaint = triage_message({"id": "complaint", "subject": "", "body": "Third visit, leaking again. Consumer forum next. SR-39877. Call +91 90000 11223"}, self.tickets)
+        self.assertEqual(complaint["category"], "ticket_data_conflict")
+
+    def test_closed_ticket_conflict_is_explicit_and_m10_is_customer_facing(self):
+        conflict = triage_message(self.messages["m03"], self.tickets)
+        self.assertEqual(conflict["category"], "ticket_data_conflict")
+        self.assertIn("SR-39877 closed", conflict["reason"])
+        status = triage_message(self.messages["m10"], self.tickets)
+        self.assertEqual(status["decision"], "draft_for_review")
+        self.assertNotIn("export", status["draft_reply"].lower())
 
     def test_run_writes_one_result_per_message(self):
         with tempfile.TemporaryDirectory() as temp:

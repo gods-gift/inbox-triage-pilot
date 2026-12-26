@@ -9,20 +9,29 @@ from datetime import date
 from pathlib import Path
 
 TICKET_RE = re.compile(r"\bSR\s*-?\s*(\d{5})\b", re.IGNORECASE)
+STATUS_INTENT_RE = re.compile(
+    r"\bstatus\b|\bwhen\b.{0,50}\b(service|visit|technician|happen|scheduled|come)\b|"
+    r"\bconfirm(?:ed)?\b.{0,30}\b(date|tomorrow|visit|scheduled)\b|\bdate\s*\??$|"
+    r"\b(kab|hoga|aayega|batao)\b",
+    re.IGNORECASE,
+)
 
 
-def _draft_for(ticket: dict) -> str:
+def _draft_for(ticket: dict, hindi: bool = False) -> str:
     number = ticket["ticket"]
     status = ticket["status"]
     if status == "scheduled" and ticket.get("visit_date") and ticket.get("slot"):
         visit_date = date.fromisoformat(ticket["visit_date"])
         visit = f"{visit_date.day} {visit_date.strftime('%B %Y')}"
         start, end = ticket["slot"].split("-")
+        if hindi:
+            return (f"आपकी {ticket['product']} सर्विस रिक्वेस्ट {number}, {visit} को "
+                    f"{start} से {end} के बीच निर्धारित है। अगर आपको मदद चाहिए, तो इसी ईमेल पर जवाब दें।")
         return (f"Your {ticket['product']} service ({number}) is scheduled for {visit}, "
                 f"between {start} and {end}. Please reply here if you need help.")
     if status == "awaiting_part":
-        return (f"Your service request {number} is waiting for a part. The ticket export "
-                "does not include an ETA yet, so I can't confirm a visit date. We'll update you when one is available.")
+        return (f"Your service request {number} is waiting for a replacement part. "
+                "We don't have a confirmed visit date yet. We'll share an update as soon as we have one.")
     if status == "awaiting_documents":
         return f"Your service request {number} is waiting on documents. Our team will confirm what is still needed."
     return ""
@@ -45,17 +54,22 @@ def triage_message(message: dict, tickets: dict[str, dict]) -> dict:
         "draft_reply": "",
     }
 
-    # High-risk cases are checked before routine status handling.
-    if re.search(r"aadhaar|\b\d{4}[ -]\d{4}[ -]\d{4}\b|\+?91[ -]?\d{5}[ -]?\d{5}", text, re.I):
+    # Restrict truly sensitive identifiers, but ordinary contact numbers are not a risk category.
+    if re.search(r"aadhaar|\buidai\b|\b\d{4}[ -]\d{4}[ -]\d{4}\b", text, re.I):
         result.update(category="personal_data", priority="urgent",
-                      reason="Contains a government-ID or phone-number pattern; restrict access and follow the privacy process.")
-    elif re.search(r"burning|smell of burning|smoke|sparks|electric shock|fire", text, re.I):
+                      reason="Contains a government-ID pattern; restrict access and follow the privacy process.")
+    elif re.search(r"burning|smell of burning|smoke|sparks|electric shock|\bshock\b|fire|overheat|overheating", text, re.I):
         result.update(category="product_safety", priority="urgent",
                       reason="Possible product safety incident; trained staff should respond promptly.",
                       draft_reply="Please keep the appliance unplugged and do not use it while our team reviews this. If smoke, fire, or heat continues, contact local emergency services. Our support team will follow up urgently.")
-    elif re.search(r"consumer forum|third visit|leaking again|rude|extra in cash|very disappointed|third mail|still nobody|nobody has called|took the day off", text, re.I):
+    elif ticket_id and ticket_id in tickets and tickets[ticket_id].get("status") == "closed" and re.search(r"still|again|leaking|not fixed|not repaired|doesn't work|does not work", text, re.I):
+        result.update(category="ticket_data_conflict", priority="urgent",
+                      reason=f"The export marks {ticket_id} closed, but the customer reports an ongoing problem. Verify the live ticket before replying.")
+    elif re.search(r"change my visit|reschedule|move my visit|change the appointment|change my appointment", text, re.I):
+        result.update(category="booking_change", reason="Changing a visit requires an agent to update and confirm the booking.")
+    elif re.search(r"consumer forum|third visit|leaking again|rude|extra in cash|very disappointed|third mail|still nobody|nobody has called|no one turned up|nobody turned up|never returned my call|never called back|took the day off", text, re.I):
         result.update(category="complaint_or_missed_visit", priority="urgent",
-                      reason="Complaint, repeated contact, or missed appointment needs a person to investigate and own the response.")
+                      reason="Complaint, unresolved contact, or possible missed appointment needs a person to investigate and own the response.")
     elif re.search(r"\b(cancel|cancellation)\b", text, re.I):
         result.update(category="cancellation", reason="Cancellation changes a service booking and needs confirmation in the ticketing system.")
     elif re.search(r"\b(refund|returned|money back)\b", text, re.I):
@@ -74,14 +88,15 @@ def triage_message(message: dict, tickets: dict[str, dict]) -> dict:
                       reason=f"{ticket_id} is not present in this ticket export; ask an agent to check the live system.")
     else:
         ticket = tickets[ticket_id]
-        draft = _draft_for(ticket)
+        hindi = bool(re.search(r"\b(kab|hoga|aayega|batao|bhaiya|mera)\b", text, re.I))
+        draft = _draft_for(ticket, hindi=hindi) if STATUS_INTENT_RE.search(text) else ""
         if draft:
             result.update(decision="draft_for_review", category="verified_service_status",
                           reason="Exact ticket match; reply uses only the exported status and schedule.",
                           draft_reply=draft)
         else:
             result.update(category="ticket_status_incomplete",
-                          reason=f"Exact ticket match has status '{ticket['status']}' but no safe, complete reply can be grounded from the export.")
+                          reason="The email is not a clear, simple status question, so no status reply was drafted.")
     return result
 
 
