@@ -2,7 +2,7 @@
 m01,Where is my technician?,human_review,urgent,complaint_or_missed_visit,SR-40112,"Complaint, unresolved contact, or possible missed appointment needs a person to investigate and own the response.",
 m02,Refund,human_review,normal,refund,,The supplied ticket export has no return or refund status; verify the order before replying.,
 m03,washing machine leaking AGAIN,human_review,urgent,ticket_data_conflict,SR-39877,"The export marks SR-39877 closed, but the customer reports an ongoing problem. Verify the live ticket before replying.",
-m04,technician kab aayega,human_review,normal,ticket_status_incomplete,SR-40130,"The email is not a clear, simple status question, so no status reply was drafted.",
+m04,technician kab aayega,human_review,normal,ticket_status_incomplete,SR-40130,no technician assigned yet,
 m05,Status of my service request,draft_for_review,normal,verified_service_status,SR-40087,Exact ticket match; reply uses only the exported status and schedule.,"Your Split AC service (SR-40087) is scheduled for 12 December 2026, between 14:00 and 17:00. Please reply here if you need help."
 m06,Invoice 2291 – payment reminder,human_review,normal,vendor_payment,,"This is a supplier payment request, not a customer support reply.",
 m07,Re: Where is my technician?,human_review,urgent,complaint_or_missed_visit,SR-40112,"Complaint, unresolved contact, or possible missed appointment needs a person to investigate and own the response.",
@@ -10,7 +10,7 @@ m08,Warranty claim documents,human_review,urgent,personal_data,SR-40141,Contains
 m09,When will my service happen,draft_for_review,normal,verified_service_status,SR-40155,Exact ticket match; reply uses only the exported status and schedule.,"Your Dishwasher service (SR-40155) is scheduled for 15 December 2026, between 10:00 and 13:00. Please reply here if you need help."
 m10,Status,draft_for_review,normal,verified_service_status,SR-40102,Exact ticket match; reply uses only the exported status and schedule.,Your service request SR-40102 is waiting for a replacement part. We don't have a confirmed visit date yet. We'll share an update as soon as we have one.
 m11,Burning smell from the microwave,human_review,urgent,product_safety,,Possible product safety incident; trained staff should respond promptly.,"Please keep the appliance unplugged and do not use it while our team reviews this. If smoke, fire, or heat continues, contact local emergency services. Our support team will follow up urgently."
-m12,Service request status,draft_for_review,normal,verified_service_status,SR-40099,Exact ticket match; reply uses only the exported status and schedule.,"Your Refrigerator service (SR-40099) is scheduled for 12 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+m12,Service request status,human_review,normal,ticket_status_incomplete,SR-40099,"The email includes more than a simple status question, so no status reply was drafted.",
 m13,Cancel my service request,human_review,normal,cancellation,SR-40126,Cancellation changes a service booking and needs confirmation in the ticketing system.,
 m14,Status update needed,human_review,normal,missing_or_ambiguous_ticket,,No exact five-digit service-ticket ID found; do not guess a match.,
 m15,Re: Re: Where is my technician?,human_review,urgent,complaint_or_missed_visit,SR-40112,"Complaint, unresolved contact, or possible missed appointment needs a person to investigate and own the response.",
@@ -20,6 +20,6 @@ m18,Refund status KH-77960,human_review,normal,refund,,The supplied ticket expor
 m19,Status,draft_for_review,normal,verified_service_status,SR-40118,Exact ticket match; reply uses only the exported status and schedule.,"Your Water purifier service (SR-40118) is scheduled for 13 December 2026, between 10:00 and 13:00. Please reply here if you need help."
 m20,Wrong technician behaviour,human_review,urgent,complaint_or_missed_visit,SR-40093,"Complaint, unresolved contact, or possible missed appointment needs a person to investigate and own the response.",
 m21,Service date?,human_review,normal,ticket_not_in_export,SR-40160,SR-40160 is not present in this ticket export; ask an agent to check the live system.,
-m22,Status please,draft_for_review,normal,verified_service_status,SR-40099,Exact ticket match; reply uses only the exported status and schedule.,"Your Refrigerator service (SR-40099) is scheduled for 12 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+m22,Status please,human_review,normal,ticket_status_incomplete,SR-40099,"The email includes more than a simple status question, so no status reply was drafted.",
 m23,Geyser installation,human_review,normal,installation_request,,No installation policy or booking link is present in the supplied data.,
-m24,service request,draft_for_review,normal,verified_service_status,SR-40133,Exact ticket match; reply uses only the exported status and schedule.,"आपकी Microwave सर्विस रिक्वेस्ट SR-40133, 14 December 2026 को 14:00 से 17:00 के बीच निर्धारित है। अगर आपको मदद चाहिए, तो इसी ईमेल पर जवाब दें।"
+m24,service request,draft_for_review,normal,verified_service_status,SR-40133,Exact ticket match; reply uses only the exported status and schedule.,"आपकी माइक्रोवेव सर्विस रिक्वेस्ट SR-40133, 14 December 2026 को 14:00 से 17:00 के बीच निर्धारित है। अगर आपको मदद चाहिए, तो इसी ईमेल पर जवाब दें।"

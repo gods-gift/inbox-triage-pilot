@@ -59,6 +59,31 @@ class TriageTests(unittest.TestCase):
                 self.assertEqual(result["category"], category)
                 self.assertFalse(result["draft_reply"].startswith("Your "))
 
+    def test_new_safety_and_missed_visit_phrasings_are_held(self):
+        cases = [
+            ("Flames near the plug. SR-40099", "product_safety"),
+            ("There is tingling current from the fridge. SR-40099", "product_safety"),
+            ("The technician did not show up. SR-40099", "complaint_or_missed_visit"),
+            ("AC se dhuan aa raha hai. SR-40099", "product_safety"),
+        ]
+        for body, category in cases:
+            with self.subTest(body=body):
+                result = triage_message({"id": "new-case", "subject": "", "body": body}, self.tickets)
+                self.assertEqual(result["decision"], "human_review")
+                self.assertEqual(result["category"], category)
+                self.assertEqual(result["priority"], "urgent")
+
+    def test_only_status_question_with_no_extra_context_gets_draft(self):
+        for message_id in ("m12", "m22"):
+            with self.subTest(message=message_id):
+                result = triage_message(self.messages[message_id], self.tickets)
+                self.assertEqual(result["decision"], "human_review")
+                self.assertEqual(result["category"], "ticket_status_incomplete")
+
+    def test_unassigned_ticket_has_plain_reason(self):
+        result = triage_message(self.messages["m04"], self.tickets)
+        self.assertEqual(result["reason"], "no technician assigned yet")
+
     def test_phone_signature_does_not_override_status_or_complaint(self):
         status = triage_message({"id": "sig", "subject": "Status", "body": "SR-40087, call me +91 90000 11223"}, self.tickets)
         self.assertEqual(status["decision"], "draft_for_review")
@@ -77,6 +102,7 @@ class TriageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             rows = run(ROOT / "data/client-inbox.json", Path(temp))
             self.assertEqual(len(rows), 24)
+            self.assertEqual(sum(row["decision"] == "draft_for_review" for row in rows), 6)
             self.assertEqual(len(json.loads((Path(temp) / "triage-results.json").read_text(encoding="utf-8"))), 24)
 
 

@@ -15,6 +15,16 @@ STATUS_INTENT_RE = re.compile(
     r"\b(kab|hoga|aayega|batao)\b",
     re.IGNORECASE,
 )
+STATUS_ALLOWED_WORDS = {
+    "hi", "hello", "dear", "thanks", "thank", "you", "regards", "kindly", "please",
+    "status", "update", "any", "when", "will", "is", "it", "my", "the", "of",
+    "service", "request", "ticket", "date", "scheduled", "schedule", "visit",
+    "technician", "come", "coming", "arrive", "arrival", "confirmed", "confirm",
+    "tomorrow", "happen", "could", "can", "would", "share", "tell", "me", "i",
+    "do", "we", "know", "not", "or", "for", "our", "how", "soon", "let", "a",
+    "your", "kab", "hoga", "aayega", "batao", "hai", "mera", "bhaiya", "call", "phone",
+    "mobile", "number", "contact", "on", "at",
+}
 
 
 def _draft_for(ticket: dict, hindi: bool = False) -> str:
@@ -25,7 +35,8 @@ def _draft_for(ticket: dict, hindi: bool = False) -> str:
         visit = f"{visit_date.day} {visit_date.strftime('%B %Y')}"
         start, end = ticket["slot"].split("-")
         if hindi:
-            return (f"आपकी {ticket['product']} सर्विस रिक्वेस्ट {number}, {visit} को "
+            product_hi = {"Microwave": "माइक्रोवेव"}.get(ticket["product"], ticket["product"])
+            return (f"आपकी {product_hi} सर्विस रिक्वेस्ट {number}, {visit} को "
                     f"{start} से {end} के बीच निर्धारित है। अगर आपको मदद चाहिए, तो इसी ईमेल पर जवाब दें।")
         return (f"Your {ticket['product']} service ({number}) is scheduled for {visit}, "
                 f"between {start} and {end}. Please reply here if you need help.")
@@ -35,6 +46,15 @@ def _draft_for(ticket: dict, hindi: bool = False) -> str:
     if status == "awaiting_documents":
         return f"Your service request {number} is waiting on documents. Our team will confirm what is still needed."
     return ""
+
+
+def _is_simple_status_question(text: str) -> bool:
+    """Allow only a status question, ticket ID, greeting, and contact details."""
+    cleaned = TICKET_RE.sub(" ", text)
+    cleaned = re.sub(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b", " ", cleaned)
+    cleaned = re.sub(r"\+?\d[\d\s().-]{7,}\d", " ", cleaned)
+    words = re.findall(r"[a-z]+", cleaned.lower())
+    return bool(words) and all(word in STATUS_ALLOWED_WORDS for word in words)
 
 
 def triage_message(message: dict, tickets: dict[str, dict]) -> dict:
@@ -58,7 +78,7 @@ def triage_message(message: dict, tickets: dict[str, dict]) -> dict:
     if re.search(r"aadhaar|\buidai\b|\b\d{4}[ -]\d{4}[ -]\d{4}\b", text, re.I):
         result.update(category="personal_data", priority="urgent",
                       reason="Contains a government-ID pattern; restrict access and follow the privacy process.")
-    elif re.search(r"burning|smell of burning|smoke|sparks|electric shock|\bshock\b|fire|overheat|overheating", text, re.I):
+    elif re.search(r"burning|smell of burning|smoke|sparks|electric shock|\bshock\b|fire|flames?|overheat|overheating|tingling (?:current|sensation)|current tingling|dhuan|dhuaan", text, re.I):
         result.update(category="product_safety", priority="urgent",
                       reason="Possible product safety incident; trained staff should respond promptly.",
                       draft_reply="Please keep the appliance unplugged and do not use it while our team reviews this. If smoke, fire, or heat continues, contact local emergency services. Our support team will follow up urgently.")
@@ -67,7 +87,7 @@ def triage_message(message: dict, tickets: dict[str, dict]) -> dict:
                       reason=f"The export marks {ticket_id} closed, but the customer reports an ongoing problem. Verify the live ticket before replying.")
     elif re.search(r"change my visit|reschedule|move my visit|change the appointment|change my appointment", text, re.I):
         result.update(category="booking_change", reason="Changing a visit requires an agent to update and confirm the booking.")
-    elif re.search(r"consumer forum|third visit|leaking again|rude|extra in cash|very disappointed|third mail|still nobody|nobody has called|no one turned up|nobody turned up|never returned my call|never called back|took the day off", text, re.I):
+    elif re.search(r"consumer forum|third visit|leaking again|rude|extra in cash|very disappointed|third mail|still nobody|nobody has called|no one turned up|nobody turned up|did not show up|didn't show up|never returned my call|never called back|took the day off", text, re.I):
         result.update(category="complaint_or_missed_visit", priority="urgent",
                       reason="Complaint, unresolved contact, or possible missed appointment needs a person to investigate and own the response.")
     elif re.search(r"\b(cancel|cancellation)\b", text, re.I):
@@ -89,14 +109,15 @@ def triage_message(message: dict, tickets: dict[str, dict]) -> dict:
     else:
         ticket = tickets[ticket_id]
         hindi = bool(re.search(r"\b(kab|hoga|aayega|batao|bhaiya|mera)\b", text, re.I))
-        draft = _draft_for(ticket, hindi=hindi) if STATUS_INTENT_RE.search(text) else ""
+        draft = _draft_for(ticket, hindi=hindi) if STATUS_INTENT_RE.search(text) and _is_simple_status_question(text) else ""
         if draft:
             result.update(decision="draft_for_review", category="verified_service_status",
                           reason="Exact ticket match; reply uses only the exported status and schedule.",
                           draft_reply=draft)
         else:
             result.update(category="ticket_status_incomplete",
-                          reason="The email is not a clear, simple status question, so no status reply was drafted.")
+                          reason="no technician assigned yet" if ticket.get("status") == "unassigned" else
+                          "The email includes more than a simple status question, so no status reply was drafted.")
     return result
 
 

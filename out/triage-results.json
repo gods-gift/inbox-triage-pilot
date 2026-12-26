@@ -36,7 +36,7 @@
     "priority": "normal",
     "category": "ticket_status_incomplete",
     "ticket": "SR-40130",
-    "reason": "The email is not a clear, simple status question, so no status reply was drafted.",
+    "reason": "no technician assigned yet",
     "draft_reply": ""
   },
   {
@@ -112,12 +112,12 @@
   {
     "id": "m12",
     "subject": "Service request status",
-    "decision": "draft_for_review",
+    "decision": "human_review",
     "priority": "normal",
-    "category": "verified_service_status",
+    "category": "ticket_status_incomplete",
     "ticket": "SR-40099",
-    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
-    "draft_reply": "Your Refrigerator service (SR-40099) is scheduled for 12 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+    "reason": "The email includes more than a simple status question, so no status reply was drafted.",
+    "draft_reply": ""
   },
   {
     "id": "m13",
@@ -212,12 +212,12 @@
   {
     "id": "m22",
     "subject": "Status please",
-    "decision": "draft_for_review",
+    "decision": "human_review",
     "priority": "normal",
-    "category": "verified_service_status",
+    "category": "ticket_status_incomplete",
     "ticket": "SR-40099",
-    "reason": "Exact ticket match; reply uses only the exported status and schedule.",
-    "draft_reply": "Your Refrigerator service (SR-40099) is scheduled for 12 December 2026, between 10:00 and 13:00. Please reply here if you need help."
+    "reason": "The email includes more than a simple status question, so no status reply was drafted.",
+    "draft_reply": ""
   },
   {
     "id": "m23",
@@ -237,6 +237,6 @@
     "category": "verified_service_status",
     "ticket": "SR-40133",
     "reason": "Exact ticket match; reply uses only the exported status and schedule.",
-    "draft_reply": "आपकी Microwave सर्विस रिक्वेस्ट SR-40133, 14 December 2026 को 14:00 से 17:00 के बीच निर्धारित है। अगर आपको मदद चाहिए, तो इसी ईमेल पर जवाब दें।"
+    "draft_reply": "आपकी माइक्रोवेव सर्विस रिक्वेस्ट SR-40133, 14 December 2026 को 14:00 से 17:00 के बीच निर्धारित है। अगर आपको मदद चाहिए, तो इसी ईमेल पर जवाब दें।"
   }
 ]
